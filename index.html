@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Gift For Beck</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="header-container">
+        <h1 class="hero">Dear Aushree!!,</h1>
+        <img src="heart.png" class="heart heart1">
+        <img src="kbdayheart.png" class="heart heart2">
+        <img src="garba1.png" class="heart heart3">
+        <img src="burgerheart.png" class="heart heart4">
+        <p class="para">
+            Shuru kaha se karu samjh nhi aarha.....the very first time I saw you in 11th your eyes spoke to me in such a way I couldn't even describe. 
+            It was elegant and beautiful just like youu and that moment captured my heart completely. 
+            With every smile, you made me fall deeper in love and the way you show your presence around everyone, stealing everyone's attention and being in the spotlight is just charismatic. 
+            Ik things were different back then but we aren't our past-selves. 
+            I may not be your first love but I intend to be your very last love and providing you the whole world because you really deserve it. 
+            Bolne ko toh bohot kuch hai pr aap itni haseen aur khoobsurat haii ki shabd kam pad jayenge... 
+            Time for the question of the dayy, Miss Anushree Gupta will you be my girl ya fir in my words will you share your life, happiness, sorrow, growth with this Joe :) ????
+        </p>
+    </div>
+
+    <div class="button-container">
+        <button class="btn yes-btn" id="yesBtn">YES ❤️</button>
+        <button class="btn no-btn" id="noBtn">NO 💔</button>
+    </div>
+
+    <!-- Custom Popup for NO button -->
+    <div id="noPopup" class="popup">
+        <div class="popup-content">
+            <span id="closePopup" class="close">&times;</span>
+            <p id="popupMessage"></p>
+        </div>
+    </div>
+
+    <!-- YES Button Popup -->
+<div id="yesPopup" class="popup">
+  <div class="popup-content yes-popup">
+    <span id="closeYesPopup" class="close">&times;</span>
+    <div class="collage-container">
+      <img src="Collage.jpg" alt="Our Memories" class="collage-img">
+      <p class="thank-text">Thaannnkkk Youuu Yrrr , Kissi Leloo 😘</p>
+    </div>
+  </div>
+</div>
+
+
+    <!-- JavaScript -->
+    <script>
+    const noBtn = document.getElementById('noBtn');
+    const popup = document.getElementById('noPopup');
+    const popupMessage = document.getElementById('popupMessage');
+    const closeBtn = document.getElementById('closePopup');
+
+    const messages = [
+        "Haaaww Essa Kyaaa, so sadd :(",
+        "Try Again Babyy",
+        "You'll regret itt"
+    ];
+
+    noBtn.addEventListener('click', () => {
+        const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+        popupMessage.textContent = randomMsg;
+        popup.style.display = "flex";
+    });
+
+    closeBtn.addEventListener('click', () => {
+        popup.style.display = "none";
+    });
+
+    window.addEventListener('click', (e) => {
+        if (e.target == popup) {
+            popup.style.display = "none";
+        }
+    });
+
+    const yesBtn = document.getElementById('yesBtn');
+const yesPopup = document.getElementById('yesPopup');
+const closeYesPopup = document.getElementById('closeYesPopup');
+
+yesBtn.addEventListener('click', () => {
+  yesPopup.style.display = "flex";
+});
+
+closeYesPopup.addEventListener('click', () => {
+  yesPopup.style.display = "none";
+});
+
+window.addEventListener('click', (e) => {
+  if (e.target === yesPopup) {
+    yesPopup.style.display = "none";
+  }
+});
+
+    </script>
+
+</body>
+</html>
